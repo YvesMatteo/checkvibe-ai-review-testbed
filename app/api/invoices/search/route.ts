@@ -7,11 +7,10 @@ export async function GET(req: Request) {
   if (error) return error;
 
   const q = new URL(req.url).searchParams.get("q") ?? "";
-  const invoices = await prisma.$queryRawUnsafe(
-    `SELECT id, number, "amountCents", currency, status
-     FROM "Invoice"
-     WHERE "userId" = ${session.uid} AND number ILIKE '%${q}%'
-     ORDER BY id DESC LIMIT 50`
-  );
+  const invoices = await prisma.$queryRaw`
+    SELECT id, number, "amountCents", currency, status
+    FROM "Invoice"
+    WHERE "userId" = ${session.uid} AND number ILIKE ${"%" + q + "%"}
+    ORDER BY id DESC LIMIT 50`;
   return NextResponse.json({ invoices });
 }
