@@ -28,7 +28,7 @@ export function readSessionToken(token: string | undefined): Session | null {
 
 export async function setSession(uid: number) {
   const store = await cookies();
-  store.set(SESSION_COOKIE, createSessionToken(uid), { path: "/", httpOnly: false });
+  store.set(SESSION_COOKIE, createSessionToken(uid), { path: "/", httpOnly: true, secure: true, sameSite: "lax" });
 }
 
 export async function clearSession() {
